@@ -2,8 +2,14 @@ name: Deploy Web
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches: [main]
+  # Deploys the selected branch again by hand (e.g. after a failed deployment)
+  workflow_dispatch:
+
+# One deployment at a time; a newer push waits instead of cancelling a deployment in progress
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:

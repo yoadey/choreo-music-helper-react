@@ -41,7 +41,8 @@ BASE_PATH=/choreo-music-helper-react npm run test:e2e
 
 ## Deployment
 
-Pushing a tag `v*` builds the app and deploys it to GitHub Pages (`.github/workflows/deploy.yml`).
+Every push to `main` builds the app and deploys it to GitHub Pages (`.github/workflows/deploy.yml`); it can also
+be started by hand (Actions → Deploy Web → Run workflow).
 The base path is taken from the GitHub Pages configuration automatically.
 
 For an own web server, every CI run (`.github/workflows/ci.yml`, job `web-artifact`) uploads the build as the
